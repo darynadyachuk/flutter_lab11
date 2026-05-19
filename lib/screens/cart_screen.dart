@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../providers/cart_provider.dart';
 import '../models/product.dart';
+import '../widgets/cart_counter.dart';
 
 class CartScreen extends ConsumerWidget {
   const CartScreen({super.key});
@@ -56,9 +57,8 @@ class CartScreen extends ConsumerWidget {
       body: cartItems.isEmpty
           ? _buildEmptyCart(context)
           : _buildCartList(context, ref, cartItems),
-      bottomNavigationBar: cartItems.isNotEmpty
-          ? _buildBottomBar(context, totalPrice)
-          : null,
+      bottomNavigationBar:
+          cartItems.isNotEmpty ? _buildBottomBar(context, totalPrice) : null,
     );
   }
 
@@ -102,11 +102,21 @@ class CartScreen extends ConsumerWidget {
     WidgetRef ref,
     List<Product> cartItems,
   ) {
+    final uniqueProducts = <String, Product>{};
+    for (var item in cartItems) {
+      uniqueProducts[item.id] = item;
+    }
+    final uniqueList = uniqueProducts.values.toList();
+
     return ListView.builder(
-      itemCount: cartItems.length,
+      itemCount: uniqueList.length,
       padding: const EdgeInsets.all(8),
       itemBuilder: (context, index) {
-        final product = cartItems[index];
+        final product = uniqueList[index];
+
+        final productCount = cartItems.where((p) => p.id == product.id).length;
+
+        final itemTotalProductPrice = product.price * productCount;
 
         return Card(
           margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
@@ -124,26 +134,23 @@ class CartScreen extends ConsumerWidget {
               product.name,
               style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
             ),
-            subtitle: Text(
-              '\$${product.price.toStringAsFixed(2)}',
-              style: const TextStyle(
-                color: Colors.green,
-                fontWeight: FontWeight.bold,
-                fontSize: 14,
+            subtitle: Padding(
+              padding: const EdgeInsets.only(top: 4.0),
+              child: Text(
+                // ТУТ ВИПРАВЛЕНО: прибрано фігурні дужки навколо productCount
+                '\$${itemTotalProductPrice.toStringAsFixed(2)} '
+                '($productCount x \$${product.price.toStringAsFixed(2)})',
+                style: const TextStyle(
+                  color: Colors.green,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 14,
+                ),
               ),
             ),
-            trailing: IconButton(
-              icon: const Icon(Icons.remove_circle_outline, color: Colors.red),
-              onPressed: () {
-                ref.read(cartProvider.notifier).removeProduct(product.id);
-
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text('${product.name} removed from cart'),
-                    duration: const Duration(seconds: 1),
-                  ),
-                );
-              },
+            trailing: CartCounter(
+              product: product,
+              count: productCount,
+              isCompact: true,
             ),
           ),
         );
