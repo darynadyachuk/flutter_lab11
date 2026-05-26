@@ -1,0 +1,118 @@
+import '../models/product.dart';
+
+const mockProducts = [
+  Product(
+      id: '1',
+      name: 'Flutter Smartphone',
+      description: 'Потужний смартфон для Flutter розробки',
+      price: 999.99,
+      imageEmoji: '📱',
+      category: 'Гаджети'),
+  Product(
+      id: '2',
+      name: 'MacBook Pro',
+      description: 'Ноутбук для професійної розробки',
+      price: 2499.99,
+      imageEmoji: '💻',
+      category: 'Гаджети'),
+  Product(
+      id: '3',
+      name: 'Apple Watch',
+      description: 'Розумний годинник з Flutter додатком',
+      price: 399.99,
+      imageEmoji: '⌚',
+      category: 'Гаджети'),
+  Product(
+      id: '4',
+      name: 'AirPods Pro',
+      description: 'Бездротові навушники для концентрації',
+      price: 249.99,
+      imageEmoji: '🎧',
+      category: 'Аксесуари'),
+  Product(
+      id: '5',
+      name: 'iPhone Camera',
+      description: 'Професіййна камера для тестування UI',
+      price: 1299.99,
+      imageEmoji: '📷',
+      category: 'Аксесуари'),
+  Product(
+      id: '6',
+      name: '4K Display',
+      description: 'Великий монітор для кодингу та дизайну',
+      price: 599.99,
+      imageEmoji: '🖥️',
+      category: 'Аксесуари'),
+  // --- Нові 10 записів ---
+  Product(
+      id: '7',
+      name: 'Mechanical Keyboard',
+      description: 'Механічна клавіатура з підсвіткою RGB та тихими свічами',
+      price: 149.99,
+      imageEmoji: '⌨️',
+      category: 'Аксесуари'),
+  Product(
+      id: '8',
+      name: 'Wireless Mouse',
+      description: 'Ергономічна бездротова миша для тривалої роботи за ПК',
+      price: 89.99,
+      imageEmoji: '🖱️',
+      category: 'Аксесуари'),
+  Product(
+      id: '9',
+      name: 'iPad Pro',
+      description: 'Планшет для малювання інтерфейсів та дизайну',
+      price: 1099.99,
+      imageEmoji: '📟',
+      category: 'Гаджети'),
+  Product(
+      id: '10',
+      name: 'Smart Speaker',
+      description: 'Розумна колонка з голосовим асистентом',
+      price: 120.00,
+      imageEmoji: '🔊',
+      category: 'Гаджети'),
+  Product(
+      id: '11',
+      name: 'Coffee Maker',
+      description: 'Автоматична кавомашина для генерації чистого коду',
+      price: 450.00,
+      imageEmoji: '☕',
+      category: 'Побут'),
+  Product(
+      id: '12',
+      name: 'Ergonomic Chair',
+      description: 'Ортопедичне крісло для збереження постави розробника',
+      price: 349.50,
+      imageEmoji: '🪑',
+      category: 'Меблі'),
+  Product(
+      id: '13',
+      name: 'Desk Lamp',
+      description: 'Розумна настільна лампа з регулюванням теплоти світла',
+      price: 45.99,
+      imageEmoji: '💡',
+      category: 'Аксесуари'),
+  Product(
+      id: '14',
+      name: 'Power Bank 20000mAh',
+      description: 'Потужна батарея для зарядки ноутбука та смартфона в дорозі',
+      price: 65.00,
+      imageEmoji: '🔋',
+      category: 'Аксесуари'),
+  Product(
+      id: '15',
+      name: 'Standing Desk',
+      description: 'Стіл з електричним регулюванням висоти для роботи стоячи',
+      price: 499.99,
+      imageEmoji: '🧍',
+      category: 'Меблі'),
+  Product(
+      id: '16',
+      name: 'Graphic Tablet',
+      description:
+          'Компактний графічний планшет для створення кастомних іконок',
+      price: 180.00,
+      imageEmoji: '🎨',
+      category: 'Аксесуари'),
+];

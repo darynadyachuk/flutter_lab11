@@ -76,13 +76,3 @@ class CartNotifier extends StateNotifier<List<Product>> {
 final cartProvider = StateNotifierProvider<CartNotifier, List<Product>>((ref) {
   return CartNotifier();
 });
-
-final cartTotalProvider = Provider<double>((ref) {
-  final cartItems = ref.watch(cartProvider);
-  return cartItems.fold(0.0, (sum, product) => sum + product.price);
-});
-
-final cartItemCountProvider = Provider<int>((ref) {
-  final cartItems = ref.watch(cartProvider);
-  return cartItems.length;
-});

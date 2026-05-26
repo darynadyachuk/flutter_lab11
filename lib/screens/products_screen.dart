@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../providers/products_provider.dart';
-import '../providers/cart_provider.dart';
-import '../widgets/cart_counter.dart';
+import '../models/product_sort_type.dart';
+import '../providers/cart_selectors.dart';
 import '../widgets/product_search_field.dart';
+import '../widgets/product_card.dart';
 import 'cart_screen.dart';
 
 class ProductsScreen extends ConsumerWidget {
@@ -16,8 +17,7 @@ class ProductsScreen extends ConsumerWidget {
     final currentSortType = ref.watch(productSortTypeProvider);
     final selectedCategory = ref.watch(selectedCategoryProvider);
 
-    final allCategories =
-        ref.watch(productsProvider).map((p) => p.category).toSet().toList();
+    final allCategories = ref.watch(productCategoriesProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -31,9 +31,7 @@ class ProductsScreen extends ConsumerWidget {
                 onPressed: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(
-                      builder: (context) => const CartScreen(),
-                    ),
+                    MaterialPageRoute(builder: (context) => const CartScreen()),
                   );
                 },
               ),
@@ -47,17 +45,14 @@ class ProductsScreen extends ConsumerWidget {
                       color: Colors.red,
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    constraints: const BoxConstraints(
-                      minWidth: 18,
-                      minHeight: 18,
-                    ),
+                    constraints:
+                        const BoxConstraints(minWidth: 18, minHeight: 18),
                     child: Text(
                       '$cartItemCount',
                       style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 10,
-                        fontWeight: FontWeight.bold,
-                      ),
+                          color: Colors.white,
+                          fontSize: 10,
+                          fontWeight: FontWeight.bold),
                       textAlign: TextAlign.center,
                     ),
                   ),
@@ -82,9 +77,8 @@ class ProductsScreen extends ConsumerWidget {
                   label: const Text('Усі'),
                   selected: selectedCategory == null,
                   onSelected: (isSelected) {
-                    if (isSelected) {
+                    if (isSelected)
                       ref.read(selectedCategoryProvider.notifier).state = null;
-                    }
                   },
                 ),
                 const SizedBox(width: 8),
@@ -112,10 +106,8 @@ class ProductsScreen extends ConsumerWidget {
               scrollDirection: Axis.horizontal,
               child: Row(
                 children: [
-                  const Text(
-                    'Сортувати: ',
-                    style: TextStyle(fontWeight: FontWeight.bold),
-                  ),
+                  const Text('Сортувати: ',
+                      style: TextStyle(fontWeight: FontWeight.bold)),
                   const SizedBox(width: 8),
                   ChoiceChip(
                     label: const Text('Спочатку дешевші'),
@@ -166,94 +158,7 @@ class ProductsScreen extends ConsumerWidget {
                     itemCount: products.length,
                     padding: const EdgeInsets.all(8),
                     itemBuilder: (context, index) {
-                      final product = products[index];
-
-                      final productCount = ref.watch(
-                        cartProvider.select((cart) =>
-                            cart.where((p) => p.id == product.id).length),
-                      );
-
-                      return Card(
-                        margin: const EdgeInsets.symmetric(
-                            vertical: 8, horizontal: 8),
-                        elevation: 2,
-                        child: ListTile(
-                          contentPadding: const EdgeInsets.all(12),
-                          leading: CircleAvatar(
-                            radius: 30,
-                            backgroundColor:
-                                const Color.fromARGB(255, 167, 234, 141),
-                            child: Text(
-                              product.imageEmoji,
-                              style: const TextStyle(fontSize: 32),
-                            ),
-                          ),
-                          title: Text(
-                            product.name,
-                            style: const TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 16,
-                            ),
-                          ),
-                          subtitle: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const SizedBox(height: 4),
-                              Text(
-                                product.description,
-                                style: TextStyle(
-                                  color: Colors.grey.shade600,
-                                  fontSize: 13,
-                                ),
-                              ),
-                              const SizedBox(height: 8),
-                              Text(
-                                '\$${product.price.toStringAsFixed(2)}',
-                                style: const TextStyle(
-                                  color: Colors.green,
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 16,
-                                ),
-                              ),
-                            ],
-                          ),
-                          trailing: AnimatedSwitcher(
-                            duration: const Duration(milliseconds: 300),
-                            transitionBuilder:
-                                (Widget child, Animation<double> animation) {
-                              return ScaleTransition(
-                                  scale: animation, child: child);
-                            },
-                            child: productCount == 0
-                                ? IconButton(
-                                    key: const ValueKey('add_button'),
-                                    icon: const Icon(
-                                      Icons.add_shopping_cart,
-                                      color: Color.fromARGB(255, 14, 107, 21),
-                                    ),
-                                    onPressed: () {
-                                      ref
-                                          .read(cartProvider.notifier)
-                                          .addProduct(product);
-                                      ScaffoldMessenger.of(context)
-                                          .showSnackBar(
-                                        SnackBar(
-                                          content: Text(
-                                              '${product.name} додано до кошика'),
-                                          duration: const Duration(seconds: 1),
-                                        ),
-                                      );
-                                    },
-                                  )
-                                : CartCounter(
-                                    key: const ValueKey('counter_block'),
-                                    product: product,
-                                    count: productCount,
-                                    isCompact: false,
-                                  ),
-                          ),
-                        ),
-                      );
+                      return ProductCard(product: products[index]);
                     },
                   ),
           ),
